@@ -1,0 +1,37 @@
+[tool.poetry]
+name = "tests-end-to-end"
+version = "1.0.0"
+description = "Testes E2E"
+authors = ["Marcio Alves<marciockalves@gmail.com>"]
+license = "Private"
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.12"
+pytest-playwright = "^0.5.2"
+pytest-bdd = "^7.3.0"
+pytest= "^7.2.1"
+dynaconf = "^3.2.5"
+click = "^8.1.7"
+opencv-python = "^4.10.0.84"
+pyscreenshot = "^3.1"
+pillow = "^11.0.0"
+pyotp = "^2.9.0"
+pyzxing = "^1.0.2"
+requests = "^2.32.3"
+
+[tool.poetry.group.dev.dependencies]
+pre-commit = "^4.0.1"
+jinja2 = "^3.1.4"
+ruff = "^0.6.9"
+
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = "-v"
+# testpaths = ["scenarios", "batches"]
+# pythonpath = ["app", "batches", "scenarios"]

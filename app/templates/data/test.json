@@ -1,0 +1,28 @@
+{
+
+    "scenarios":[
+        {
+
+            "steps":[
+                {
+                    "step":"etapa de um cenário arquivo 1",
+                    "value":"valor qualquer",
+                    "tag": "digite_uma_tag"
+
+                }
+            ]
+        },
+        {
+
+            "steps":[
+                {
+                    "step":"etapa de um cenário arquivo 2",
+                    "value":"valor qualquer",
+                    "tag": "digite_uma_tag"
+
+                }
+            ]
+        }
+
+    ]
+}
