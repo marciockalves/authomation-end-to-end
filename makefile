@@ -1,5 +1,6 @@
 # .SILENT: install
-
+SERVICE_NAME := e2e-tests
+CONTAINER_NAME := $(shell basename $(PWD))-$(SERVICE_NAME)-1
 SHELL := /bin/bash
 
 export PATH := $(HOME)/.local/bin:$(PATH)
@@ -65,3 +66,27 @@ generate-tests:
 
 generate-tests-mapper:
 	@poetry run python ./app/menu/menu_generate_tests_mapper.py
+
+.PHONY: test-container
+
+test-container:
+	@echo "1. Iniciando o serviço $(SERVICE_NAME) em modo detached..."
+	# Inicia o serviço em modo detached (-d)
+	docker compose up -d $(SERVICE_NAME)
+
+	@echo "2. Anexando-se ao contêiner $(CONTAINER_NAME) para interação..."
+	@echo "   Use Ctrl+P seguido de Ctrl+Q para desanexar sem parar o contêiner."
+	# Anexa-se ao contêiner. O -t é para garantir o TTY, 
+	# embora o Compose já deva fornecer.
+	docker attach $(CONTAINER_NAME) 
+
+# ----------------------------------------------------------------------
+# COMANDO AUXILIAR: make stop
+# ----------------------------------------------------------------------
+
+.PHONY: stop
+
+stop:
+	@echo "Parando e removendo o contêiner..."
+	# Derruba os serviços definidos no docker-compose.yml
+	docker compose down

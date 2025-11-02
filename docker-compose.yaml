@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  e2e-tests:
+    build: .
+    # Estas são as flags essenciais para a interatividade:
+    stdin_open: true 
+    tty: true
+   
+    volumes:
+      - .:/app # Bind Mount para usar o código local
+        
+    shm_size: '2gb' 
+    command: ["python", "./app/menu/menu.py"]
